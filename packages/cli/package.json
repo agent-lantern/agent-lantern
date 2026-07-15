@@ -1,0 +1,28 @@
+{
+  "name": "agent-lantern",
+  "version": "0.1.0",
+  "description": "Observability and control for AI coding agents",
+  "license": "MIT",
+  "bin": {
+    "agent-lantern": "./dist/index.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@am/server": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

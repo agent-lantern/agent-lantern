@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+apps/web/dist/
+
+# Turbo
+.turbo/
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# Environment
+.env
+.env.local
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test / coverage
+coverage/
+
+# Claude Code local session data
+.claude/settings.local.json
+
+# Local MCP server config (developer-specific)
+.mcp.json
+
+# Screenshot generation scripts (dev-only)
+scripts/
+
+# Internal planning and design docs
+build-plan/
+design/
+technical-design/
+PRD.md
+
+# Editor
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln

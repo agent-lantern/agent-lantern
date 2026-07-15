@@ -1,0 +1,27 @@
+{
+  "name": "@agent-lantern/codex",
+  "version": "0.1.0",
+  "description": "Codex CLI integration plugin for Agent Lantern",
+  "license": "MIT",
+  "bin": {
+    "agent-lantern-codex": "./dist/cli.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@am/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  },
+  "engines": { "node": ">=20" },
+  "publishConfig": { "access": "public" }
+}
