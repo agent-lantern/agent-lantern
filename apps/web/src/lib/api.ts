@@ -99,6 +99,21 @@ async function post<T>(path: string, body: unknown): Promise<T> {
   return res.json() as Promise<T>
 }
 
+async function patch<T>(path: string, body: unknown): Promise<T> {
+  let res: Response
+  try {
+    res = await fetch(path, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+  } catch (e) {
+    throw networkError(e)
+  }
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
+  return res.json() as Promise<T>
+}
+
 async function del(path: string): Promise<void> {
   let res: Response
   try {
@@ -124,7 +139,7 @@ export const api = {
     get: (id: string) => get<Session>(`/api/sessions/${id}`),
     events: (id: string) => get<Event[]>(`/api/sessions/${id}/events`),
     transcript: (id: string) => get<TranscriptEntry[]>(`/api/sessions/${id}/transcript`),
-    patch: (id: string, data: Record<string, unknown>) => post(`/api/sessions/${id}`, data),
+    patch: (id: string, data: Record<string, unknown>) => patch(`/api/sessions/${id}`, data),
   },
 
   overview: () => get<OverviewData>('/api/overview'),
@@ -134,7 +149,7 @@ export const api = {
     get: (id: string) => get<Story>(`/api/stories/${id}`),
     create: (data: { name: string; branch: string; budgetUsd?: number }) =>
       post<Story>('/api/stories', data),
-    patch: (id: string, data: Record<string, unknown>) => post(`/api/stories/${id}`, data),
+    patch: (id: string, data: Record<string, unknown>) => patch(`/api/stories/${id}`, data),
     tasks: (id: string) => get<Task[]>(`/api/stories/${id}/tasks`),
     createTask: (
       id: string,
@@ -143,7 +158,7 @@ export const api = {
   },
 
   tasks: {
-    patch: (id: string, data: Record<string, unknown>) => post(`/api/tasks/${id}`, data),
+    patch: (id: string, data: Record<string, unknown>) => patch(`/api/tasks/${id}`, data),
     sessions: (id: string) => get<Session[]>(`/api/tasks/${id}/sessions`),
   },
 
@@ -207,7 +222,7 @@ export const api = {
       const qs = q.toString()
       return get<Issue[]>(`/api/issues${qs ? `?${qs}` : ''}`)
     },
-    resolve: (id: string) => post(`/api/issues/${id}`, { resolvedBy: 'user' }),
+    resolve: (id: string) => patch(`/api/issues/${id}`, { resolvedBy: 'user' }),
   },
 
   pulse: {

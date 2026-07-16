@@ -144,7 +144,10 @@ function TimelineView({ stories }: { stories: Story[] }) {
   const minTs = Math.min(...stories.map(s => s.createdAt))
   const maxTs = Math.max(...stories.map(s => s.updatedAt), now)
   const range = Math.max(maxTs - minTs, 1)
-  const toX = (ts: number) => ((ts - minTs) / range) * 100
+  const toX = (ts: number) => Math.min(((ts - minTs) / range) * 100, 100)
+  // Minimum bar width in ms — at least 5% of the total range, so short-lived
+  // stories are always visible regardless of timeline scale
+  const minWidthMs = range * 0.05
 
   return (
     <div className="overflow-x-auto">
@@ -160,9 +163,12 @@ function TimelineView({ stories }: { stories: Story[] }) {
       <div className="flex flex-col gap-2">
         {stories.map(s => {
           const meta = STATE_META[s.state as StoryState] ?? STATE_META.DETECTED
-          const left = toX(s.createdAt)
-          const right = toX(Math.min(s.updatedAt, now))
-          const width = Math.max(right - left, 1.5)
+          // Active stories extend to now; others use updatedAt (min 5% of range wide)
+          const endTs = s.state === 'ACTIVE' ? now : Math.max(s.updatedAt, s.createdAt + minWidthMs)
+          const rawLeft = toX(s.createdAt)
+          const width = Math.max(toX(endTs) - rawLeft, 5)
+          // Clamp so bar never overflows outside the lane
+          const left = Math.min(rawLeft, 100 - width)
           return (
             <div key={s.id} className="flex items-center gap-0 h-8">
               <div className="w-[180px] flex-shrink-0 pr-3 overflow-hidden text-ellipsis whitespace-nowrap text-[12.5px]">

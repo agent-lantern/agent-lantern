@@ -23,6 +23,14 @@ const HARNESS_SUB_LABELS: Record<string, string> = {
   skills:      'Skills',
 }
 
+// Label to show when the second URL segment is a resource ID (UUID)
+const ID_SEGMENT_LABELS: Record<string, string> = {
+  stories:  'Story',
+  sessions: 'Session',
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export function Topbar() {
   const { pathname } = useLocation()
   const [theme, setTheme] = useState(getTheme)
@@ -37,7 +45,7 @@ export function Topbar() {
   const second = segments[1]
   const secondLabel = second
     ? (segments[0] === 'harness' ? HARNESS_SUB_LABELS[second] : undefined) ??
-      (second.slice(0, 12) + (second.length > 12 ? '…' : ''))
+      (UUID_RE.test(second) ? (ID_SEGMENT_LABELS[segments[0]] ?? 'Detail') : second)
     : undefined
 
   const crumbs = [
