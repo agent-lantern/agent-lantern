@@ -29,8 +29,16 @@
       "esbuild"
     ]
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/agent-lantern/agent-lantern.git"
+  },
+  "homepage": "https://github.com/agent-lantern/agent-lantern#readme",
+  "bugs": {
+    "url": "https://github.com/agent-lantern/agent-lantern/issues"
+  },
   "engines": {
     "node": ">=20",
-    "pnpm": ">=9"
+    "pnpm": ">=10"
   }
 }
