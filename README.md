@@ -18,15 +18,23 @@ Agent Lantern is the management layer that sits above your AI coding agents — 
 
 ---
 
-![Agent Lantern — Live View](.github/assets/screenshot-live-view.png)
+![Agent Lantern — Story Board](.github/assets/screenshot-storyboard.png)
 
-> *Sessions appear in Live View within seconds of `claude` starting. No config required.*
+> *Organize work into stories, track cost per task, and see every agent's progress in one place.*
 
 </div>
 
 ---
 
 ## Features
+
+### Story Board — feature-level progress tracking
+
+<img src=".github/assets/screenshot-storyboard.png" alt="Story Board screenshot" />
+
+Group tasks into stories with optional budgets. Switch between list and timeline views to see where work stands across every agent and repo. Click any story for the full task breakdown and per-session cost history.
+
+---
 
 ### Live View — watch every agent in real time
 
@@ -49,14 +57,6 @@ Agent Lantern watches every event stream and surfaces five issue patterns automa
 | Context overflow | Token count approaching the model's context window |
 | Permission block | Tool call rejected by a missing permission |
 | Long idle | No events for more than 5 minutes |
-
----
-
-### Story Board — feature-level progress tracking
-
-<img src=".github/assets/screenshot-storyboard.png" alt="Story Board screenshot" />
-
-Group tasks into stories with optional budgets. Switch between list and timeline views to see where work stands across every agent and repo. Click any story for the full task breakdown and per-session cost history.
 
 ---
 
